@@ -1,0 +1,918 @@
+index.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href__="https://base44.com/logo_v2.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href__="/manifest.json" />
+    <title>Rolling Sky Demonlist</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+src/index.css
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 25% 7%;
+    --foreground: 220 20% 95%;
+    --card: 230 25% 10%;
+    --card-foreground: 220 20% 95%;
+    --popover: 230 25% 10%;
+    --popover-foreground: 220 20% 95%;
+    --primary: 250 85% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 230 25% 15%;
+    --secondary-foreground: 220 20% 90%;
+    --muted: 230 20% 14%;
+    --muted-foreground: 220 15% 55%;
+    --accent: 195 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 230 20% 18%;
+    --input: 230 20% 18%;
+    --ring: 250 85% 65%;
+    --chart-1: 250 85% 65%;
+    --chart-2: 195 100% 50%;
+    --chart-3: 280 80% 60%;
+    --chart-4: 160 70% 45%;
+    --chart-5: 340 75% 55%;
+    --radius: 0.5rem;
+    --font-orbitron: 'Orbitron', sans-serif;
+    --font-inter: 'Inter', sans-serif;
+  }
+  .dark {
+    --background: 230 25% 7%;
+    --foreground: 220 20% 95%;
+    --card: 230 25% 10%;
+    --card-foreground: 220 20% 95%;
+    --popover: 230 25% 10%;
+    --popover-foreground: 220 20% 95%;
+    --primary: 250 85% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 230 25% 15%;
+    --secondary-foreground: 220 20% 90%;
+    --muted: 230 20% 14%;
+    --muted-foreground: 220 15% 55%;
+    --accent: 195 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 230 20% 18%;
+    --input: 230 20% 18%;
+    --ring: 250 85% 65%;
+  }
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground; }
+}
+
+@keyframes float-shape {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(180deg); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+@keyframes slide-path {
+  0% { transform: translateX(-100%) translateY(100%); }
+  100% { transform: translateX(100vw) translateY(-100vh); }
+}
+tailwind.config.js
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  darkMode: ["class"],
+  content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
+  theme: {
+    extend: {
+      fontFamily: {
+        orbitron: ['var(--font-orbitron)'],
+        inter: ['var(--font-inter)'],
+      },
+      borderRadius: {
+        lg: 'var(--radius)',
+        md: 'calc(var(--radius) - 2px)',
+        sm: 'calc(var(--radius) - 4px)',
+      },
+      colors: {
+        background: 'hsl(var(--background))',
+        foreground: 'hsl(var(--foreground))',
+        card: { DEFAULT: 'hsl(var(--card))', foreground: 'hsl(var(--card-foreground))' },
+        popover: { DEFAULT: 'hsl(var(--popover))', foreground: 'hsl(var(--popover-foreground))' },
+        primary: { DEFAULT: 'hsl(var(--primary))', foreground: 'hsl(var(--primary-foreground))' },
+        secondary: { DEFAULT: 'hsl(var(--secondary))', foreground: 'hsl(var(--secondary-foreground))' },
+        muted: { DEFAULT: 'hsl(var(--muted))', foreground: 'hsl(var(--muted-foreground))' },
+        accent: { DEFAULT: 'hsl(var(--accent))', foreground: 'hsl(var(--accent-foreground))' },
+        destructive: { DEFAULT: 'hsl(var(--destructive))', foreground: 'hsl(var(--destructive-foreground))' },
+        border: 'hsl(var(--border))',
+        input: 'hsl(var(--input))',
+        ring: 'hsl(var(--ring))',
+        chart: {
+          '1': 'hsl(var(--chart-1))',
+          '2': 'hsl(var(--chart-2))',
+          '3': 'hsl(var(--chart-3))',
+          '4': 'hsl(var(--chart-4))',
+          '5': 'hsl(var(--chart-5))',
+        },
+      },
+      keyframes: {
+        'accordion-down': { from: { height: '0' }, to: { height: 'var(--radix-accordion-content-height)' } },
+        'accordion-up': { from: { height: 'var(--radix-accordion-content-height)' }, to: { height: '0' } },
+      },
+      animation: {
+        'accordion-down': 'accordion-down 0.2s ease-out',
+        'accordion-up': 'accordion-up 0.2s ease-out',
+      },
+    },
+  },
+  plugins: [require("tailwindcss-animate")],
+};
+src/main.jsx
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from '@/App.jsx'
+import '@/index.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />)
+src/lib/points.js
+// Points system for the Rolling Sky Demonlist
+// Beat normal level (rank 11+): 100 pts
+// Verify normal level (rank 11+): 150 pts
+// Beat top 2-10: 200 pts
+// Beat top 1: 250 pts
+// Verify top 2-10: 300 pts
+// Verify top 1: 400 pts
+
+export function calcPoints(levelRank, isVerification) {
+  const isTop1 = levelRank === 1;
+  const isTop2to10 = levelRank >= 2 && levelRank <= 10;
+  if (isVerification) {
+    if (isTop1) return 400;
+    if (isTop2to10) return 300;
+    return 150;
+  } else {
+    if (isTop1) return 250;
+    if (isTop2to10) return 200;
+    return 100;
+  }
+}
+
+export const POINTS_TABLE = [
+  { label: 'Beat a normal level (rank 11+)', points: 100 },
+  { label: 'Verify a normal level (rank 11+)', points: 150 },
+  { label: 'Beat a top 2–10 level', points: 200 },
+  { label: 'Beat the #1 level', points: 250 },
+  { label: 'Verify a top 2–10 level', points: 300 },
+  { label: 'Verify the #1 level', points: 400 },
+];
+src/App.jsx
+import { Toaster } from "@/components/ui/toaster"
+import { QueryClientProvider } from '@tanstack/react-query'
+import { queryClientInstance } from '@/lib/query-client'
+import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
+import PageNotFound from './lib/PageNotFound';
+import { AuthProvider, useAuth } from '@/lib/AuthContext';
+import UserNotRegisteredError from '@/components/UserNotRegisteredError';
+import Home from './pages/Home';
+import Admin from './pages/Admin';
+import About from './pages/About';
+import Players from './pages/Players';
+import RequestLevel from './pages/RequestLevel';
+
+const AuthenticatedApp = () => {
+  const { isLoadingPublicSettings, authError } = useAuth();
+
+  if (isLoadingPublicSettings) {
+    return (
+      <div className="fixed inset-0 flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
+      </div>
+    );
+  }
+
+  if (authError && authError.type === 'user_not_registered') {
+    return <UserNotRegisteredError />;
+  }
+
+  return (
+    <Routes>
+      <Route path="/" element={<Navigate to="/Home" replace />} />
+      <Route path="/Home" element={<Home />} />
+      <Route path="/Admin" element={<Admin />} />
+      <Route path="/About" element={<About />} />
+      <Route path="/Players" element={<Players />} />
+      <Route path="/RequestLevel" element={<RequestLevel />} />
+      <Route path="*" element={<PageNotFound />} />
+    </Routes>
+  );
+};
+
+function App() {
+  return (
+    <AuthProvider>
+      <QueryClientProvider client={queryClientInstance}>
+        <Router>
+          <AuthenticatedApp />
+        </Router>
+        <Toaster />
+      </QueryClientProvider>
+    </AuthProvider>
+  );
+}
+
+export default App;
+src/components/RollingSkyBackground.jsx
+import React, { useMemo } from 'react';
+
+export default function RollingSkyBackground() {
+  const shapes = useMemo(() => {
+    return Array.from({ length: 20 }, (_, i) => ({
+      id: i,
+      size: Math.random() * 60 + 20,
+      left: Math.random() * 100,
+      top: Math.random() * 100,
+      duration: Math.random() * 8 + 6,
+      delay: Math.random() * 5,
+      opacity: Math.random() * 0.15 + 0.05,
+      type: Math.random() > 0.5 ? 'diamond' : 'square',
+    }));
+  }, []);
+
+  return (
+    <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+      {/* Deep gradient base */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-background" />
+
+      {/* Rolling Sky horizon glow — hsl(250,85%,65%) = #7c52f0 approx */}
+      <div
+        className="absolute bottom-0 left-0 right-0 h-1/2"
+        style={{ background: 'linear-gradient(to top, hsla(250, 85%, 65%, 0.08), transparent)' }}
+      />
+
+      {/* Perspective grid floor */}
+      <div
+        className="absolute bottom-0 left-0 right-0 h-2/5"
+        style={{
+          background: `
+            linear-gradient(to top, hsla(250, 85%, 65%, 0.12) 1px, transparent 1px),
+            linear-gradient(to right, hsla(250, 85%, 65%, 0.06) 1px, transparent 1px)
+          `,
+          backgroundSize: '80px 40px',
+          transform: 'perspective(500px) rotateX(60deg)',
+          transformOrigin: 'bottom center',
+          maskImage: 'linear-gradient(to top, black 20%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to top, black 20%, transparent 100%)',
+        }}
+      />
+
+      {/* Floating geometric shapes */}
+      {shapes.map((shape) => (
+        <div
+          key={shape.id}
+          className="absolute"
+          style={{
+            width: shape.size,
+            height: shape.size,
+            left: `${shape.left}%`,
+            top: `${shape.top}%`,
+            opacity: shape.opacity,
+            transform: shape.type === 'diamond' ? 'rotate(45deg)' : 'rotate(0deg)',
+            border: '1px solid hsla(250, 85%, 65%, 0.4)',
+            animation: `float-shape ${shape.duration}s ease-in-out ${shape.delay}s infinite`,
+          }}
+        />
+      ))}
+
+      {/* Neon accent lines */}
+      <div
+        className="absolute top-1/4 left-0 right-0 h-px"
+        style={{ background: 'linear-gradient(to right, transparent, hsla(195, 100%, 50%, 0.15), transparent)' }}
+      />
+      <div
+        className="absolute top-3/4 left-0 right-0 h-px"
+        style={{ background: 'linear-gradient(to right, transparent, hsla(250, 85%, 65%, 0.1), transparent)' }}
+      />
+    </div>
+  );
+}
+src/components/demonlist/Header.jsx
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Shield, List, Info, Users, PlusCircle, LogIn } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { base44 } from '@/api/base44Client';
+
+export default function Header({ isAdmin, isLoggedIn }) {
+  return (
+    <header className="relative z-10 border-b border-border/50 backdrop-blur-md bg-background/60">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+        {/* Logo */}
+        <Link to="/Home" className="flex items-center gap-3 group">
+          <div className="w-10 h-10 rounded-lg bg-primary/20 border border-primary/30 flex items-center justify-center rotate-45 group-hover:rotate-0 transition-transform duration-500">
+            <span className="font-orbitron text-[9px] font-black text-primary -rotate-45 group-hover:rotate-0 transition-transform duration-500 leading-none">RSDL</span>
+          </div>
+          <div>
+            <h1 className="font-orbitron text-sm sm:text-base font-bold tracking-wider text-foreground">THE ROLLING SKY</h1>
+            <p className="font-orbitron text-[10px] sm:text-xs font-medium tracking-[0.3em] text-primary">DEMONLIST</p>
+          </div>
+        </Link>
+
+        {/* Nav */}
+        <nav className="flex items-center gap-2">
+          <Link to="/Home">
+            <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground gap-2">
+              <List className="w-4 h-4" />
+              <span className="hidden sm:inline">List</span>
+            </Button>
+          </Link>
+          <Link to="/Players">
+            <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground gap-2">
+              <Users className="w-4 h-4" />
+              <span className="hidden sm:inline">Players</span>
+            </Button>
+          </Link>
+          <Link to="/RequestLevel">
+            <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground gap-2">
+              <PlusCircle className="w-4 h-4" />
+              <span className="hidden sm:inline">Request</span>
+            </Button>
+          </Link>
+          <Link to="/About">
+            <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground gap-2">
+              <Info className="w-4 h-4" />
+              <span className="hidden sm:inline">About</span>
+            </Button>
+          </Link>
+          {isAdmin && (
+            <Link to="/Admin">
+              <Button variant="ghost" size="sm" className="text-primary hover:text-primary/80 gap-2">
+                <Shield className="w-4 h-4" />
+                <span className="hidden sm:inline">Admin</span>
+              </Button>
+            </Link>
+          )}
+          {!isLoggedIn && (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-muted-foreground hover:text-foreground gap-2"
+              onClick={() => base44.auth.redirectToLogin(window.location.href)}
+            >
+              <LogIn className="w-4 h-4" />
+              <span className="hidden sm:inline">Login</span>
+            </Button>
+          )}
+        </nav>
+      </div>
+    </header>
+  );
+}
+src/components/demonlist/HeroBanner.jsx
+import React from 'react';
+import { motion } from 'framer-motion';
+
+export default function HeroBanner({ levelCount }) {
+  return (
+    <div className="relative z-10 text-center py-16 sm:py-24 px-4">
+      <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+        <h1 className="font-orbitron text-3xl sm:text-5xl md:text-6xl font-black tracking-wider text-foreground mb-2">
+          THE ROLLING SKY
+        </h1>
+        <div className="flex items-center justify-center gap-4 mb-6">
+          {/* hsl(250,85%,65%) primary color lines */}
+          <div className="h-px w-16 bg-gradient-to-r from-transparent to-primary/50" />
+          <h2 className="font-orbitron text-lg sm:text-2xl font-bold tracking-[0.4em] text-primary">DEMONLIST</h2>
+          <div className="h-px w-16 bg-gradient-to-l from-transparent to-primary/50" />
+        </div>
+        <p className="font-inter text-sm sm:text-base text-muted-foreground max-w-xl mx-auto leading-relaxed">
+          The definitive ranking of the hardest Rolling Sky levels, maintained and verified by the community.
+        </p>
+        {levelCount > 0 && (
+          <div className="mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/60 border border-border/50">
+            <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+            <span className="font-orbitron text-xs tracking-wider text-muted-foreground">{levelCount} LEVELS RANKED</span>
+          </div>
+        )}
+      </motion.div>
+    </div>
+  );
+}
+src/components/demonlist/LevelCard.jsx
+import React from 'react';
+import { motion } from 'framer-motion';
+import { ExternalLink } from 'lucide-react';
+
+export default function LevelCard({ level, index }) {
+  const isTop3 = level.rank <= 3;
+  const rankColors = {
+    1: 'from-yellow-500/20 to-yellow-600/5 border-yellow-500/40',
+    2: 'from-slate-300/15 to-slate-400/5 border-slate-400/30',
+    3: 'from-amber-600/15 to-amber-700/5 border-amber-600/30',
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: -20 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: index * 0.03, duration: 0.3 }}
+      className={`group relative flex items-center gap-4 px-4 sm:px-6 py-4 rounded-lg border transition-all duration-300 hover:bg-secondary/80 cursor-pointer ${
+        isTop3
+          ? `bg-gradient-to-r ${rankColors[level.rank]} border-opacity-50`
+          : 'bg-card/40 border-border/50 hover:border-primary/30'
+      }`}
+    >
+      {/* Image or Rank fallback */}
+      <div className={`flex-shrink-0 w-14 h-14 rounded-lg overflow-hidden flex items-center justify-center font-orbitron font-bold text-lg ${
+        !level.image_url ? (isTop3 ? 'bg-primary/20 text-primary border border-primary/30' : 'bg-secondary text-muted-foreground') : ''
+      }`}>
+        {level.image_url
+          ? <img src={level.image_url} alt={level.name} className="w-full h-full object-cover" />
+          : `#${level.rank}`}
+      </div>
+
+      {/* Info */}
+      <div className="flex-1 min-w-0">
+        <h3 className="font-inter font-semibold text-foreground text-sm sm:text-base truncate">{level.name}</h3>
+        <div className="flex flex-col mt-1 text-xs text-muted-foreground gap-0.5">
+          {level.creator && <span>By {level.creator}</span>}
+          {level.verifier && <span>Verified By {level.verifier}</span>}
+        </div>
+      </div>
+
+      {/* Video link */}
+      {level.video_url && (
+        <a href__={level.video_url} target="_blank" rel="noopener noreferrer"
+          className="flex-shrink-0 text-muted-foreground hover:text-accent transition-colors"
+          onClick={(e) => e.stopPropagation()}>
+          <ExternalLink className="w-4 h-4" />
+        </a>
+      )}
+
+      {/* Hover glow — hsl(250,85%,65%) */}
+      <div className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+        style={{ boxShadow: 'inset 0 0 30px hsla(250, 85%, 65%, 0.05)' }} />
+    </motion.div>
+  );
+}
+src/components/demonlist/LevelDetailPanel.jsx
+import React from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { X, ExternalLink } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+
+export default function LevelDetailPanel({ level, onClose }) {
+  if (!level) return null;
+  return (
+    <AnimatePresence>
+      <motion.div
+        key={level.id}
+        initial={{ opacity: 0, x: 20 }}
+        animate={{ opacity: 1, x: 0 }}
+        exit={{ opacity: 0, x: 20 }}
+        className="bg-card/80 backdrop-blur-md border border-border/50 rounded-xl overflow-hidden sticky top-4"
+      >
+        {level.image_url && (
+          <div className="w-full h-36 overflow-hidden">
+            <img src={level.image_url} alt={level.name} className="w-full h-full object-cover" />
+          </div>
+        )}
+        <div className="p-6">
+          <div className="flex items-start justify-between mb-6">
+            <div>
+              <span className="font-orbitron text-xs text-primary font-bold">#{level.rank}</span>
+              <h2 className="font-inter font-bold text-lg text-foreground">{level.name}</h2>
+            </div>
+            <Button variant="ghost" size="icon" onClick={onClose} className="text-muted-foreground hover:text-foreground">
+              <X className="w-4 h-4" />
+            </Button>
+          </div>
+          <div className="space-y-3">
+            {level.creator && <p className="text-foreground text-sm font-medium">By {level.creator}</p>}
+            {level.verifier && <p className="text-muted-foreground text-sm">Verified By {level.verifier}</p>}
+            {level.description && (
+              <div className="pt-4 border-t border-border/50">
+                <p className="text-sm text-muted-foreground leading-relaxed">{level.description}</p>
+              </div>
+            )}
+            {level.video_url && (
+              <a href__={level.video_url} target="_blank" rel="noopener noreferrer"
+                className="flex items-center gap-2 mt-4 px-4 py-2.5 rounded-lg bg-primary/10 border border-primary/20 text-primary text-sm font-medium hover:bg-primary/20 transition-colors">
+                <ExternalLink className="w-4 h-4" />
+                Watch Verification
+              </a>
+            )}
+          </div>
+        </div>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+src/components/demonlist/StarRating.jsx
+import React from 'react';
+import { Star } from 'lucide-react';
+
+export default function StarRating({ stars }) {
+  if (!stars) return null;
+  const color = stars >= 13 ? 'text-purple-400'
+    : stars >= 9 ? 'text-red-400'
+    : stars >= 7 ? 'text-orange-400'
+    : 'text-yellow-400';
+  return (
+    <span className={`flex items-center gap-1 font-orbitron text-xs font-bold ${color}`}>
+      <Star className="w-3 h-3 fill-current" />
+      {stars}★
+    </span>
+  );
+}
+src/pages/Home.jsx
+import React, { useState, useEffect } from 'react';
+import { base44 } from '@/api/base44Client';
+import { useQuery } from '@tanstack/react-query';
+import RollingSkyBackground from '@/components/RollingSkyBackground';
+import Header from '@/components/demonlist/Header';
+import HeroBanner from '@/components/demonlist/HeroBanner';
+import LevelCard from '@/components/demonlist/LevelCard';
+import LevelDetailPanel from '@/components/demonlist/LevelDetailPanel';
+import { Loader2 } from 'lucide-react';
+
+export default function Home() {
+  const [selectedLevel, setSelectedLevel] = useState(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    base44.auth.me().then(user => {
+      if (user) setIsLoggedIn(true);
+      if (user?.role === 'admin') setIsAdmin(true);
+    }).catch(() => {});
+  }, []);
+
+  const { data: levels = [], isLoading } = useQuery({
+    queryKey: ['demon-levels'],
+    queryFn: () => base44.entities.DemonLevel.list('rank', 150),
+  });
+
+  return (
+    <div className="min-h-screen relative font-inter">
+      <RollingSkyBackground />
+      <Header isAdmin={isAdmin} isLoggedIn={isLoggedIn} />
+      <HeroBanner levelCount={levels.length} />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pb-20">
+        <div className="flex gap-6">
+          {/* Main List */}
+          <div className="flex-1 min-w-0">
+            {isLoading ? (
+              <div className="flex items-center justify-center py-20">
+                <Loader2 className="w-6 h-6 animate-spin text-primary" />
+              </div>
+            ) : levels.length === 0 ? (
+              <div className="text-center py-20">
+                <div className="w-16 h-16 rounded-xl bg-secondary border border-border/50 flex items-center justify-center mx-auto mb-4 rotate-45">
+                  <div className="w-6 h-6 bg-primary/30 rounded-sm -rotate-45" />
+                </div>
+                <p className="font-orbitron text-sm tracking-wider text-muted-foreground">NO LEVELS RANKED YET</p>
+                <p className="text-xs text-muted-foreground/60 mt-2">The demonlist is being prepared. Check back soon.</p>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {levels.map((level, i) => (
+                  <div key={level.id} onClick={() => setSelectedLevel(level)}>
+                    <LevelCard level={level} index={i} />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Detail Panel — desktop only */}
+          <div className="hidden lg:block w-80 flex-shrink-0">
+            {selectedLevel ? (
+              <LevelDetailPanel level={selectedLevel} onClose={() => setSelectedLevel(null)} />
+            ) : (
+              <div className="sticky top-4 bg-card/30 backdrop-blur-sm border border-border/30 rounded-xl p-6 text-center">
+                <p className="text-xs text-muted-foreground font-orbitron tracking-wider">SELECT A LEVEL</p>
+                <p className="text-xs text-muted-foreground/50 mt-2">Click on any level to see details</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile overlay */}
+      {selectedLevel && (
+        <div className="lg:hidden fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+          <div className="w-full max-w-lg">
+            <LevelDetailPanel level={selectedLevel} onClose={() => setSelectedLevel(null)} />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+src/pages/Players.jsx
+import React, { useMemo, useState, useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
+import RollingSkyBackground from '@/components/RollingSkyBackground';
+import Header from '@/components/demonlist/Header';
+import PlayerLeaderboard from '@/components/players/PlayerLeaderboard';
+import PlayerDetailModal from '@/components/players/PlayerDetailModal';
+import { calcPoints } from '@/lib/points';
+import { Loader2 } from 'lucide-react';
+
+export default function Players() {
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [selectedPlayer, setSelectedPlayer] = useState(null);
+
+  useEffect(() => {
+    base44.auth.me().then(u => {
+      if (u) setIsLoggedIn(true);
+      if (u?.role === 'admin') setIsAdmin(true);
+    }).catch(() => {});
+  }, []);
+
+  const { data: completions = [], isLoading: loadingCompletions } = useQuery({
+    queryKey: ['completions'],
+    queryFn: () => base44.entities.LevelCompletion.list('-created_date', 500),
+  });
+
+  const { data: bans = [] } = useQuery({
+    queryKey: ['bans'],
+    queryFn: () => base44.entities.PlayerBan.list(),
+  });
+
+  const bannedNames = useMemo(() => new Set(bans.map(b => b.player_name.toLowerCase())), [bans]);
+
+  const players = useMemo(() => {
+    const map = {};
+    for (const c of completions) {
+      const key = c.player_name.toLowerCase();
+      if (bannedNames.has(key)) continue;
+      if (!map[key]) map[key] = { name: c.player_name, points: 0, completions: 0 };
+      map[key].points += calcPoints(c.level_rank, c.is_verification);
+      map[key].completions += 1;
+    }
+    return Object.values(map).sort((a, b) => b.points - a.points);
+  }, [completions, bannedNames]);
+
+  return (
+    <div className="min-h-screen relative font-inter">
+      <RollingSkyBackground />
+      <Header isAdmin={isAdmin} isLoggedIn={isLoggedIn} />
+      <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-10">
+        <div className="mb-8">
+          <h1 className="font-orbitron text-xl font-bold tracking-wider text-foreground">PLAYERS</h1>
+          <p className="text-sm text-muted-foreground mt-1">Ranked by total points earned from completions</p>
+        </div>
+        {loadingCompletions ? (
+          <div className="flex items-center justify-center py-20">
+            <Loader2 className="w-6 h-6 animate-spin text-primary" />
+          </div>
+        ) : players.length === 0 ? (
+          <div className="text-center py-20">
+            <p className="font-orbitron text-sm tracking-wider text-muted-foreground">NO PLAYERS YET</p>
+            <p className="text-xs text-muted-foreground/60 mt-2">Completions will appear here once added by admins.</p>
+          </div>
+        ) : (
+          <PlayerLeaderboard players={players} onSelectPlayer={setSelectedPlayer} />
+        )}
+        {selectedPlayer && (
+          <PlayerDetailModal player={selectedPlayer} completions={completions} onClose={() => setSelectedPlayer(null)} />
+        )}
+      </div>
+    </div>
+  );
+}
+src/components/players/PlayerLeaderboard.jsx
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Trophy, Medal, Star } from 'lucide-react';
+
+function RankBadge({ rank }) {
+  if (rank === 1) return <Trophy className="w-5 h-5 text-yellow-400" />;
+  if (rank === 2) return <Medal className="w-5 h-5 text-slate-300" />;
+  if (rank === 3) return <Medal className="w-5 h-5 text-amber-600" />;
+  return <span className="font-orbitron text-sm font-bold text-muted-foreground w-5 text-center">{rank}</span>;
+}
+
+export default function PlayerLeaderboard({ players, onSelectPlayer }) {
+  return (
+    <div className="space-y-2">
+      {players.map((player, i) => (
+        <motion.div
+          key={player.name}
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: i * 0.04, duration: 0.3 }}
+          onClick={() => onSelectPlayer(player)}
+          className={`flex items-center gap-4 px-5 py-4 rounded-lg border transition-all cursor-pointer hover:border-primary/40 ${
+            i === 0 ? 'bg-gradient-to-r from-yellow-500/10 to-yellow-600/5 border-yellow-500/30'
+            : i === 1 ? 'bg-gradient-to-r from-slate-300/10 to-slate-400/5 border-slate-400/20'
+            : i === 2 ? 'bg-gradient-to-r from-amber-600/10 to-amber-700/5 border-amber-600/20'
+            : 'bg-card/40 border-border/50'
+          }`}
+        >
+          <div className="w-6 flex items-center justify-center flex-shrink-0">
+            <RankBadge rank={i + 1} />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="font-inter font-semibold text-foreground truncate">{player.name}</p>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              {player.completions} completion{player.completions !== 1 ? 's' : ''}
+            </p>
+          </div>
+          <div className="flex items-center gap-1 flex-shrink-0">
+            <Star className="w-3.5 h-3.5 text-primary fill-primary" />
+            <span className="font-orbitron font-bold text-primary text-sm">{player.points}</span>
+            <span className="text-xs text-muted-foreground ml-0.5">pts</span>
+          </div>
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+src/components/players/PlayerDetailModal.jsx
+import React from 'react';
+import { X, CheckCircle, Star } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { calcPoints } from '@/lib/points';
+
+export default function PlayerDetailModal({ player, completions, onClose }) {
+  if (!player) return null;
+  const playerCompletions = completions.filter(c => c.player_name.toLowerCase() === player.name.toLowerCase());
+  const verifications = playerCompletions.filter(c => c.is_verification).sort((a, b) => a.level_rank - b.level_rank);
+  const normalCompletions = playerCompletions.filter(c => !c.is_verification).sort((a, b) => a.level_rank - b.level_rank);
+
+  return (
+    <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-center justify-center p-4" onClick={onClose}>
+      <div className="w-full max-w-lg bg-card border border-border/60 rounded-2xl overflow-hidden shadow-2xl max-h-[80vh] flex flex-col"
+        onClick={e => e.stopPropagation()}>
+        {/* Header */}
+        <div className="flex items-center justify-between px-6 py-4 border-b border-border/50">
+          <div>
+            <h2 className="font-inter font-bold text-foreground text-lg">{player.name}</h2>
+            <div className="flex items-center gap-1 mt-0.5">
+              <Star className="w-3.5 h-3.5 text-primary fill-primary" />
+              <span className="font-orbitron text-sm font-bold text-primary">{player.points}</span>
+              <span className="text-xs text-muted-foreground ml-0.5">pts</span>
+            </div>
+          </div>
+          <Button variant="ghost" size="icon" onClick={onClose}><X className="w-4 h-4" /></Button>
+        </div>
+        {/* Content */}
+        <div className="overflow-y-auto flex-1 px-6 py-4 space-y-6">
+          <div>
+            <h3 className="font-orbitron text-xs tracking-wider text-muted-foreground mb-2 flex items-center gap-2">
+              <CheckCircle className="w-3.5 h-3.5" /> COMPLETIONS ({normalCompletions.length})
+            </h3>
+            {normalCompletions.length === 0 ? (
+              <p className="text-xs text-muted-foreground/60 pl-1">No completions.</p>
+            ) : (
+              <div className="space-y-1.5">
+                {normalCompletions.map(c => (
+                  <div key={c.id} className="flex items-center justify-between px-3 py-2 rounded-lg bg-secondary/40 border border-border/40">
+                    <div className="flex items-center gap-2">
+                      <span className="font-orbitron text-xs text-muted-foreground w-8">#{c.level_rank}</span>
+                      <span className="text-sm text-foreground">{c.level_name}</span>
+                    </div>
+                    <span className="font-orbitron text-xs text-primary flex-shrink-0">+{calcPoints(c.level_rank, false)} pts</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+          <div>
+            <h3 className="font-orbitron text-xs tracking-wider text-muted-foreground mb-2 flex items-center gap-2">
+              <Star className="w-3.5 h-3.5" /> VERIFICATIONS ({verifications.length})
+            </h3>
+            {verifications.length === 0 ? (
+              <p className="text-xs text-muted-foreground/60 pl-1">No verifications.</p>
+            ) : (
+              <div className="space-y-1.5">
+                {verifications.map(c => (
+                  <div key={c.id} className="flex items-center justify-between px-3 py-2 rounded-lg bg-primary/5 border border-primary/20">
+                    <div className="flex items-center gap-2">
+                      <span className="font-orbitron text-xs text-muted-foreground w-8">#{c.level_rank}</span>
+                      <span className="text-sm text-foreground">{c.level_name}</span>
+                    </div>
+                    <span className="font-orbitron text-xs text-primary flex-shrink-0">+{calcPoints(c.level_rank, true)} pts</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+src/pages/About.jsx
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import RollingSkyBackground from '@/components/RollingSkyBackground';
+import Header from '@/components/demonlist/Header';
+import { Trophy, Shield, Users, Star, X } from 'lucide-react';
+import { POINTS_TABLE } from '@/lib/points';
+import { Button } from '@/components/ui/button';
+
+const features = [
+  { icon: Trophy, title: 'Definitive Rankings', description: 'Every level is carefully evaluated and placed based on its true difficulty, ensuring the most accurate ranking possible.' },
+  { icon: Shield, title: 'Curated by Experts', description: 'The list is maintained by a select group of trusted administrators who understand Rolling Sky at the highest level.' },
+  { icon: Star, title: 'Points & Recognition', description: 'Players earn points by completing and verifying levels — the harder the level, the more points you gain.' },
+  { icon: Users, title: 'Community Driven', description: 'Suggestions and feedback from the Rolling Sky community help shape and improve the list over time.' },
+];
+
+export default function About() {
+  const [showPointsModal, setShowPointsModal] = useState(false);
+
+  return (
+    <div className="min-h-screen relative font-inter">
+      <RollingSkyBackground />
+      <Header />
+      <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-16">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+          <h1 className="font-orbitron text-2xl sm:text-3xl font-bold tracking-wider text-foreground mb-3">ABOUT THE LIST</h1>
+          <div className="h-1 w-16 bg-primary rounded-full mb-8" />
+          <p className="text-muted-foreground leading-relaxed mb-12">
+            The Rolling Sky Demonlist is the definitive ranking of the most challenging levels in Rolling Sky.
+            Our goal is to provide a fair, accurate, and community-respected ranking system that celebrates the hardest achievements in the game.
+          </p>
+          <div className="grid gap-6 sm:grid-cols-2">
+            {features.map((feature, i) => (
+              <motion.div key={feature.title} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 * i, duration: 0.4 }}
+                className="bg-card/50 backdrop-blur-sm border border-border/50 rounded-xl p-6 hover:border-primary/20 transition-colors">
+                <feature.icon className="w-8 h-8 text-primary mb-4" />
+                <h3 className="font-inter font-semibold text-foreground mb-2">{feature.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{feature.description}</p>
+              </motion.div>
+            ))}
+          </div>
+          <div className="mt-10">
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Players climb the rankings by beating and verifying levels.{' '}
+              <button onClick={() => setShowPointsModal(true)} className="text-accent hover:underline font-medium">Points System</button>
+            </p>
+          </div>
+          <div className="mt-10 bg-card/30 border border-border/30 rounded-xl p-6 text-center">
+            <p className="font-orbitron text-xs tracking-wider text-muted-foreground mb-2">WANT TO SUGGEST A LEVEL?</p>
+            <p className="text-sm text-muted-foreground">Contact an administrator to submit levels for consideration.</p>
+          </div>
+        </motion.div>
+      </div>
+
+      {showPointsModal && (
+        <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setShowPointsModal(false)}>
+          <div className="w-full max-w-md bg-card border border-border/60 rounded-2xl overflow-hidden shadow-2xl" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between px-6 py-4 border-b border-border/50">
+              <div className="flex items-center gap-2">
+                <Star className="w-5 h-5 text-primary" />
+                <h2 className="font-orbitron text-sm font-bold tracking-wider text-foreground">POINTS SYSTEM</h2>
+              </div>
+              <Button variant="ghost" size="icon" onClick={() => setShowPointsModal(false)}><X className="w-4 h-4" /></Button>
+            </div>
+            <div className="p-6 space-y-2">
+              {POINTS_TABLE.map(({ label, points }) => (
+                <div key={label} className="flex items-center justify-between px-4 py-3 rounded-lg bg-card/40 border border-border/50">
+                  <span className="text-sm text-foreground">{label}</span>
+                  <span className="font-orbitron text-sm font-bold text-primary ml-4 flex-shrink-0">{points} pts</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+src/pages/RequestLevel.jsx
+import React, { useState, useEffect } from 'react';
+import { base44 } from '@/api/base44Client';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import RollingSkyBackground from '@/components/RollingSkyBackground';
+import Header from '@/components/demonlist/Header';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Send, CheckCircle2, Loader2, ClipboardList, Video } from 'lucide-react';
+import { toast } from 'sonner';
+
+const OWNER_EMAIL = 'supersonicbs0@gmail.com';
+const statusColors = {
+  pending: 'text-yellow-400 border-yellow-400/30 bg-yellow-400/10',
+  reviewed: 'text-blue-400 border-blue-400
